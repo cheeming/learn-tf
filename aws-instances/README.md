@@ -16,12 +16,14 @@ inherit its defaults from `modules/tailscale-exit-node/variables.tf`:
 
 | Source CIDR | Allowed source addresses |
 | --- | --- |
-| `112.114.246.0/23` | `112.114.246.0` through `112.114.247.255` |
+| `112.114.0.0/15` | `112.114.0.0` through `112.115.255.255` |
 | `60.160.102.0/23` | `60.160.102.0` through `60.160.103.255` |
-| `106.61.170.0/23` | `106.61.170.0` through `106.61.171.255` |
+| `106.60.0.0/15` | `106.60.0.0` through `106.61.255.255` |
+| `112.116.168.0/23` | `112.116.168.0` through `112.116.169.255` |
 
-Each range permits 512 addresses, including other ISP subscribers. Future home
-or mobile assignments may fall outside these ranges and require an allowlist
+Each `/23` permits 512 addresses; each `/15` permits 131,072 addresses, including
+other ISP subscribers. Future home or mobile assignments may fall outside these
+ranges and require an allowlist
 update. Edit the module defaults to update all regions, or set
 `ss_allowed_ipv4_cidrs` explicitly in an individual module block to override it
 for that region. There is no root-level `TF_VAR_ss_allowed_ipv4_cidrs` input.

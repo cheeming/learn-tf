@@ -99,45 +99,12 @@ module "shadowsock_tokyo" {
   s3_bucket_arn = aws_s3_bucket.vpn_configs.arn
 }
 
-module "shadowsock_sg" {
-  source = "./modules/tailscale-exit-node"
-
-  aws_region    = "ap-southeast-1"
-  instance_name = "awssg1"
-  ami_id_ubuntu = "ami-078f840c20e30f90d"
-
-  user_data     = local.init_script_content
-  s3_bucket_arn = aws_s3_bucket.vpn_configs.arn
-}
-
 module "shadowsock_us" {
   source = "./modules/tailscale-exit-node"
 
   aws_region    = "us-east-1"
   instance_name = "awsus1"
   ami_id_ubuntu = "ami-09a93d801db0bafae"
-
-  user_data     = local.init_script_content
-  s3_bucket_arn = aws_s3_bucket.vpn_configs.arn
-}
-
-module "shadowsock_kr" {
-  source = "./modules/tailscale-exit-node"
-
-  aws_region    = "ap-northeast-2"
-  instance_name = "awskr1"
-  ami_id_ubuntu = "ami-066f9893a857529ea"
-
-  user_data     = local.init_script_content
-  s3_bucket_arn = aws_s3_bucket.vpn_configs.arn
-}
-
-module "shadowsock_hk" {
-  source = "./modules/tailscale-exit-node"
-
-  aws_region    = "ap-east-1"
-  instance_name = "awshk1"
-  ami_id_ubuntu = "ami-0532ac7628bfaf6c7"
 
   user_data     = local.init_script_content
   s3_bucket_arn = aws_s3_bucket.vpn_configs.arn

@@ -3,9 +3,10 @@ variable "ss_allowed_ipv4_cidrs" {
   type        = set(string)
   nullable    = false
   default = [
-    "112.114.246.0/23",
+    "112.114.0.0/15",
     "60.160.102.0/23",
-    "106.61.170.0/23",
+    "106.60.0.0/15",
+    "112.116.168.0/23",
   ]
 
   validation {
