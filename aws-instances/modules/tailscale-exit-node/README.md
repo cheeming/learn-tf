@@ -8,7 +8,7 @@ TCP 443 inbound from the optional `ss_allowed_ipv4_cidrs` input (a nonempty
 `set(string)` of IPv4 CIDRs, excluding `/0`) and all IPv4 outbound traffic.
 There is one ingress rule per allowed CIDR. The defaults in this module's
 `variables.tf` are `112.114.0.0/15`, `60.160.102.0/23`, `106.60.0.0/15`,
-and `112.116.168.0/23`.
+`112.116.168.0/23` and `116.53.0.0/15`.
 The `112.114.0.0/15` range covers `112.114.0.0` through `112.115.255.255`.
 All regions inherit this home/mobile allowlist unless explicitly overridden in
 their module blocks. Apply a full plan when changing the
